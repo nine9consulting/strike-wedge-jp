@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="打球のミス別に器具の置き方と練習のポイントを確認できる、Strike Wedgeの個人用日本語練習ノート。">
+  <meta name="theme-color" content="#104634">
+  <title>ウェッジ練習ノート</title>
+  
+  <style>:root {
+  color-scheme: light;
+  --green: #104634;
+  --green-deep: #0b3528;
+  --green-soft: #d9e5d8;
+  --paper: #eaeadd;
+  --surface: #fbfaf2;
+  --ink: #182b23;
+  --muted: #516356;
+  --line: #d6dbcd;
+  --orange: #e68a51;
+  --orange-light: #f6d5b8;
+  --focus: #a54316;
+  --radius: 20px;
+  --shell: 1140px;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-synthesis: none;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+p, dd { line-height: 1.8; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.shell { width: min(var(--shell), calc(100% - 64px)); margin-inline: auto; }
+#main { flex: 1; padding-bottom: 90px; }
+#main:focus, h1:focus { outline: none; }
+.icon { width: 1.25em; height: 1.25em; flex: none; vertical-align: middle; }
+.visually-hidden, .skip-link:not(:focus) {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.skip-link:focus {
+  position: fixed; z-index: 10; top: 10px; left: 10px;
+  padding: 12px 18px; border-radius: 8px; background: white; color: var(--green);
+}
+
+.site-header { background: var(--green); color: #fffdf2; }
+.header-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 12px; flex: none;
+  font-weight: 800; text-decoration: none; letter-spacing: .04em; font-size: 1.02rem;
+}
+.brand img { display: block; }
+.site-nav { display: flex; align-items: center; gap: 4px; }
+.site-nav a {
+  color: #e1ece1; text-decoration: none; font-size: .86rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
+  padding: 8px 15px; border-radius: 100px; white-space: nowrap;
+}
+.site-nav a:hover, .site-nav a[aria-current] { background: #fffdf21d; color: #fffdf2; }
+.site-header :focus-visible, .site-footer :focus-visible { outline-color: var(--orange-light); }
+.storage-warning { background: #f9dcbc; color: #62361e; padding: 10px 0; font-size: .9rem; line-height: 1.6; }
+
+.home-intro, .simple-intro { padding: 60px 0 42px; }
+.home-intro { position: relative; border-bottom: 1px solid #c9d0c1; }
+.eyebrow {
+  color: var(--green); font-size: .75rem; font-weight: 800;
+  letter-spacing: .15em; line-height: 1.5;
+}
+.home-intro .eyebrow, .simple-intro .eyebrow { display: flex; align-items: center; gap: 10px; }
+.home-intro .eyebrow::before, .simple-intro .eyebrow::before {
+  content: ""; width: 18px; height: 3px; border-radius: 3px; background: #ad552b;
+}
+h1 {
+  color: var(--green-deep); font-size: clamp(2rem, 4.2vw, 3.5rem);
+  letter-spacing: -.065em; line-height: 1.24; font-weight: 800; margin-top: 12px;
+}
+.home-intro p:last-child, .simple-intro p:last-child, .detail-intro p:last-child {
+  color: var(--muted); margin-top: 14px; font-size: clamp(.91rem, 1.5vw, 1.06rem);
+}
+.simple-intro .button { margin-top: 24px; }
+
+.collection { padding-top: 30px; }
+.simple-intro + .collection { padding-top: 4px; }
+.collection-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 16px; }
+.collection-head h2, .surface h2, .practice-tip h2 { color: var(--green-deep); font-size: 1.16rem; letter-spacing: -.02em; font-weight: 800; }
+.results-count { font-size: .86rem; color: var(--muted); font-weight: 700; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-bottom: 24px; }
+.search-box {
+  display: flex; align-items: center; gap: 10px; min-height: 45px; width: min(100%, 334px);
+  padding: 0 14px; border: 1px solid #c3cebe; border-radius: 10px; color: var(--green);
+  background: var(--surface);
+}
+.search-box:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.search-box input {
+  min-width: 0; width: 100%; border: 0; background: transparent; color: var(--ink);
+  padding: 10px 0; outline: 0; font-size: .89rem;
+}
+.search-box input:focus-visible { outline: 0; }
+.search-box input::placeholder { color: #5e6d61; opacity: 1; }
+.filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.filter, .hand-buttons button {
+  padding: 9px 15px; min-height: 40px; border: 1px solid #becbbc; border-radius: 40px;
+  color: var(--green); background: transparent; font-weight: 750; font-size: .84rem;
+}
+.filter:hover, .hand-buttons button:hover { background: var(--green-soft); }
+.filter[aria-pressed="true"], .hand-buttons button[aria-pressed="true"] {
+  background: var(--green); color: #fffdf2; border-color: var(--green);
+}
+
+.drill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.drill-card {
+  position: relative; overflow: hidden; border: 1px solid #d5dbcb;
+  border-radius: var(--radius); background: var(--surface); box-shadow: 0 4px 12px #17372409;
+  transition: box-shadow 150ms ease, transform 150ms ease;
+}
+.drill-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #17372418; }
+.card-link { height: 100%; display: block; text-decoration: none; }
+.card-link:focus-visible { outline-offset: -4px; }
+.card-photo {
+  aspect-ratio: 16 / 9; position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, #194a36, #2d6950); color: #cad9bda6;
+}
+.card-photo .icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; stroke-width: .6; }
+.card-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card-body { position: relative; padding: 16px 52px 18px 18px; min-height: 126px; }
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #635039; font-size: .74rem; font-weight: 800; }
+.card-meta > span:first-child { background: var(--orange-light); border-radius: 40px; padding: 3px 8px; line-height: 1.5; }
+.card-meta .completed-mark { display: inline-flex; align-items: center; gap: 3px; color: var(--green); }
+.card-body h3 { color: var(--green-deep); font-size: 1.14rem; font-weight: 800; margin: 8px 0 3px; }
+.card-body p { color: var(--muted); font-size: .83rem; line-height: 1.65; }
+.card-arrow {
+  position: absolute; bottom: 18px; right: 14px; width: 33px; height: 33px; border-radius: 50%;
+  background: var(--green-soft); color: var(--green); display: grid; place-items: center;
+}
+.card-link:hover .card-arrow { background: var(--green); color: #fffdf2; }
+.favorite-button {
+  min-width: 43px; min-height: 43px; display: grid; place-items: center;
+  border: 1px solid #d6dfd1; border-radius: 50%; color: var(--green); background: var(--surface);
+}
+.favorite-button .icon { width: 22px; height: 22px; }
+.favorite-button:hover, .favorite-button[aria-pressed="true"] { color: #863f21; background: #fce4d1; border-color: #eab594; }
+.favorite-button[aria-pressed="true"] .icon { fill: #e78e60; }
+.drill-card > .favorite-button { position: absolute; top: 11px; right: 11px; }
+.empty-state { display: grid; justify-items: center; gap: 16px; padding: 46px 20px; border: 1px dashed #9bac9d; border-radius: var(--radius); text-align: center; color: var(--muted); }
+
+.detail-page { padding-top: 30px; }
+.back-link, .text-link { color: var(--green); font-weight: 750; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.back-link { font-size: .88rem; }
+.back-link:hover, .text-link:hover, .footer-inner a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.detail-intro {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;
+  padding: 26px 0 32px;
+}
+.detail-favorite { width: 51px; height: 51px; flex: none; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.detail-grid-lower { margin-top: 18px; }
+.surface { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 24px; }
+.steps dl { margin-top: 6px; }
+.steps dl > div { padding: 16px 0; border-bottom: 1px solid #e0e2d7; }
+.steps dl > div:last-child { padding-bottom: 0; border: 0; }
+.steps dt { color: var(--green); font-weight: 800; font-size: .9rem; margin-bottom: 5px; }
+.steps dd, .panel-copy, .complete-control, .note-label, .about-panel p { color: var(--muted); font-size: .92rem; }
+.panel-heading { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 13px; }
+.hand-buttons { display: flex; gap: 3px; }
+.hand-buttons button { padding: 6px 9px; min-height: 38px; }
+.diagram { width: 100%; height: auto; display: block; }
+.diagram-field { fill: #edf1e8; }
+.diagram-axis { stroke: #96af9b; stroke-width: 2; stroke-dasharray: 5 6; }
+.diagram-arrow { fill: none; stroke: #14523b; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.diagram-text, .diagram-location { fill: #345746; font-size: 14px; font-weight: 800; }
+.diagram-location { fill: #8c4123; }
+.diagram-club-line { stroke: #586b6b; stroke-width: 4; stroke-linecap: round; }
+.diagram-club { fill: #728585; stroke: #394c4c; stroke-width: 1.5; }
+.diagram-foot { fill: #94a48d; }
+.diagram-device { fill: #f0a270; stroke: #934524; stroke-width: 2; }
+.diagram-device-mark { stroke: #934524; stroke-width: 1.5; stroke-linecap: round; fill: none; }
+.diagram-ball { fill: #fffdf2; stroke: #344539; stroke-width: 2; }
+.diagram-dimple { fill: #a0aa9b; }
+.diagram-wall, .diagram-guide { stroke: #923d21; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.diagram-guide { stroke: #7e4d92; }
+.diagram-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px 14px; margin: 6px 0 11px; color: var(--muted); font-size: .76rem; }
+.diagram-legend li { display: flex; gap: 5px; align-items: center; }
+.diagram-legend li span { height: 9px; width: 13px; border-radius: 3px; }
+.legend-ball { width: 9px !important; border: 1px solid #344539; border-radius: 50% !important; background: #fffdf2; }
+.legend-club { background: #728585; }
+.legend-device { background: #f0a270; }
+.legend-wall { background: #923d21; }
+.legend-guide { background: #7e4d92; }
+.caption { color: var(--muted); font-size: .78rem; margin-top: 8px; }
+.panel-copy { margin-top: 7px; }
+.button {
+  display: inline-flex; justify-content: center; align-items: center; gap: 7px; width: fit-content; max-width: 100%;
+  padding: 10px 15px; min-height: 43px; border-radius: 9px; border: 1px solid var(--green);
+  font-size: .88rem; font-weight: 800; line-height: 1.4; text-decoration: none;
+}
+.button-primary { background: var(--green); color: #fffdf2; }
+.button-primary:hover { background: var(--green-deep); }
+.button-secondary { color: var(--green); background: transparent; border-color: #9eb1a1; }
+.button-secondary:hover { background: var(--green-soft); }
+.video-control { margin-top: 15px; }
+.video-preview { margin-top: 12px; }
+.video-preview summary { width: fit-content; cursor: pointer; color: var(--green); font-size: .83rem; font-weight: 750; }
+.video-preview .video-embed:not(:empty) { margin-top: 10px; }
+.video-frame { display: block; border: 0; border-radius: 10px; aspect-ratio: 16 / 9; width: 100%; background: #15231a; }
+.complete-control { display: flex; align-items: center; gap: 8px; font-weight: 750; width: fit-content; margin: 11px 0 10px; min-height: 32px; }
+.complete-control input { accent-color: var(--green); width: 17px; height: 17px; margin: 0; }
+.note-label { display: block; margin-bottom: 6px; font-weight: 750; }
+textarea {
+  width: 100%; padding: 9px 11px; border: 1px solid #a8b8aa; border-radius: 8px;
+  background: #fffef8; color: var(--ink); font-size: .9rem; line-height: 1.6; resize: vertical;
+}
+.practice-tip { margin-top: 18px; padding: 18px 22px; border-left: 4px solid var(--orange); border-radius: 10px; background: #f5ebd8; }
+.practice-tip h2 { font-size: .94rem; }
+.practice-tip p { color: #5f5342; font-size: .86rem; margin-top: 4px; }
+.lesson-courses, .lesson-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.course-card { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 12px; }
+.course-card h2 { margin-top: 4px; }
+.course-card h2 a { text-decoration: none; }
+.course-card h2 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.course-notice { color: #5f5342; font-size: .88rem; background: #f5ebd8; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; }
+.about-panel { max-width: 760px; margin-bottom: 16px; }
+.about-panel p { margin-top: 10px; }
+.source-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 17px; font-size: .85rem; }
+
+.site-footer { background: var(--green); color: #e2e9dc; font-size: .83rem; }
+.footer-inner { padding: 27px 0; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px 24px; }
+.footer-title { font-weight: 800; color: #fffdf2; font-size: .92rem; margin-bottom: 4px; }
+.footer-inner a { display: inline-block; color: #fffdf2; font-weight: 750; text-decoration: none; margin-top: 8px; }
+.footer-inner .footer-source { margin-top: 0; white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .shell { width: calc(100% - 40px); }
+  .drill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .surface { padding: 20px; }
+}
+
+@media (max-width: 640px) {
+  #main { padding-bottom: 52px; }
+  .shell { width: calc(100% - 32px); }
+  .header-inner { min-height: 68px; gap: 4px 12px; flex-wrap: wrap; padding: 8px 0; }
+  .brand { gap: 7px; font-size: .86rem; }
+  .brand img { width: 31px; height: 31px; }
+  .site-nav a { min-height: 36px; padding: 6px 9px; font-size: .76rem; }
+  .home-intro, .simple-intro { padding: 38px 0 30px; }
+  h1 { letter-spacing: -.055em; }
+  .collection { padding-top: 22px; }
+  .filter-bar { margin-bottom: 18px; }
+  .search-box { width: 100%; }
+  .filter { padding-inline: 12px; }
+  .detail-page { padding-top: 22px; }
+  .detail-intro { padding: 22px 0 24px; }
+  .detail-grid, .lesson-courses, .lesson-list { grid-template-columns: 1fr; gap: 12px; }
+  .detail-grid-lower { margin-top: 12px; }
+  .detail-favorite { width: 43px; height: 43px; }
+  .drill-grid { gap: 12px; }
+  .card-body { padding: 13px 13px 41px; }
+  .card-body h3 { font-size: 1rem; }
+  .card-body p { font-size: .8rem; }
+  .card-arrow { bottom: 9px; right: 9px; width: 27px; height: 27px; }
+  .drill-card > .favorite-button { top: 7px; right: 7px; min-height: 37px; min-width: 37px; }
+  .drill-card > .favorite-button .icon { width: 19px; height: 19px; }
+}
+
+@media (max-width: 360px) {
+  .drill-grid { grid-template-columns: 1fr; }
+  .card-body { min-height: 0; padding: 13px 43px 14px 14px; }
+  .site-nav { width: 100%; justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+.tool-list { margin-top: 16px; display: grid; gap: 12px; font-size: .88rem; }
+.tool-list p { margin-top: 2px; }
+@media (max-width: 420px) {
+  .site-nav { flex-basis: 100%; justify-content: flex-start; }
+}
+</style>
+  
+  
+  
+  
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip-link">メインへ移動</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#/" aria-label="ウェッジ練習ノート トップ">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTMiIGZpbGw9IiNmMmVhY2IiLz4KICA8cGF0aCBkPSJNMTEgMzVoMjVNMTcgMzBsMTAtMTdtLTEgMiA4IDQtOSAyeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTA0NjM0IiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzQuNSIgY3k9IjI5LjUiIHI9IjMuNSIgZmlsbD0iI2U5ODQ0YyIvPgo8L3N2Zz4NCg==" alt="" width="36" height="36">
+        <span>ウェッジ練習ノート</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="#/" id="nav-drills">ドリル</a>
+        <a href="#/lessons" id="nav-lessons">講座</a>
+        <a href="#/slow-mo" id="nav-slow-mo">映像</a>
+        <a href="#/favorites" id="nav-favorites">お気に入り</a>
+      </nav>
+    </div>
+  </header>
+  <div id="storage-warning" class="storage-warning" hidden>
+    <div class="shell">このブラウザでは記録を保存できません。ページを閉じると、今回の変更は失われます。</div>
+  </div>
+  <main id="main" class="shell" tabindex="-1">
+    <noscript>ドリル一覧と練習記録を表示するには JavaScript を有効にしてください。</noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <p class="footer-title">ウェッジ練習ノート</p>
+        <p>Strike Wedge Learning Hub を参照した非公式の個人練習用ノートです。</p>
+        <a href="#/about">出典と掲載範囲</a>
+      </div>
+      <a class="footer-source" href="https://learninghub.strikewedge.com/" target="_blank" rel="noopener noreferrer">公式 Learning Hub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+<script>const sourceBase = "https://learninghub.strikewedge.com";
+const lastChecked = "2026-12-02";
+
+const drills = [
+  {
+    id: "fat",
+    title: "ダフリ",
+    english: "Fat",
+    category: "打点",
+    tags: "だふり 厚い 手前 最下点 芝 ウェッジ アイアン",
+    summary: "ボールの手前で地面に当たり、飛距離が出ない。",
+    cause: "スイングの最下点がボールの手前にあるか、スイングの軌道全体が低すぎると、クラブが先に地面に触れます。",
+    placement: "アタッチメントを外し、器具をボール後方に置きます。ウェッジは 5.1〜10.2 cm（2〜4 インチ）、9 番アイアンおよびそれより長い番手は 11.4〜15.2 cm（4.5〜6 インチ）が目安です。",
+    swing: "クラブが器具を避けてボールに届くように振ります。ボールに触れたあとでクラブが地面を通る感覚を確かめます。",
+    metrics: "キャリー、打ち出し角、ボール初速のばらつきを見ます。",
+    setup: { x: 218, y: 236, rotation: 0, attachment: null, label: "ボール後方", labelX: 272, labelY: 245 },
+    vimeo: ["1130507474", "44e893f2d7"]
+  },
+  {
+    id: "heel",
+    title: "ヒール・シャンク",
+    english: "Heel / Shank",
+    category: "打点",
+    tags: "ひーる しゃんく 根元 ホーゼル ソケット 打点",
+    summary: "クラブの根元寄りに当たり、方向と飛距離が乱れる。",
+    cause: "打点がフェース中央からヒール側へずれます。約 25 mm のずれでも、ボールがホーゼル付近に当たるとシャンクになります。",
+    placement: "器具をボールの外側（体から遠い側）に置き、ウォールを器具の側面に取り付けます。構えたときに、ウォールがトウのすぐ外側にくるようにします。",
+    swing: "ウォールを避けながらボールを打ち、フェース中央の打点を探ります。",
+    metrics: "キャリー、方向の安定、ボール初速を見ます。",
+    setup: { x: 306, y: 166, rotation: 0, attachment: "side", label: "トウの外側", labelX: 365, labelY: 225 },
+    vimeo: ["1130508982", "8fbbe82c07"]
+  },
+  {
+    id: "toe",
+    title: "トウ打点",
+    english: "Toe",
+    category: "打点",
+    tags: "とう 先端 トゥ トップ フェース",
+    summary: "フェース先端寄りに当たり、飛距離と方向がそろわない。",
+    cause: "打点がフェース中央からトウ側へずれると、距離が落ちたり、打球の方向がぶれたりします。",
+    placement: "器具をボールの内側（体に近い側）に置き、ウォールを器具の後ろに取り付けます。構えたとき、ウォールをヒールに触れる手前まで近づけます。",
+    swing: "ウォールを避けてボールを打ち、打点が中央に寄るかを確かめます。",
+    metrics: "フェースの打点と、キャリーや方向のばらつきを見ます。",
+    setup: { x: 155, y: 151, rotation: -90, attachment: "back", label: "ヒールの内側", labelX: 123, labelY: 223 },
+    vimeo: ["1130510430", "ea048868b6"]
+  },
+  {
+    id: "slice",
+    title: "スライス",
+    english: "Slice",
+    category: "曲がり",
+    tags: "すらいす 右に曲がる 左に曲がる アウトサイドイン フェース 軌道",
+    summary: "右打ちで右に、左打ちで左に曲がる。",
+    cause: "クラブの軌道に対してフェースが開いていると、ボールが右打ちで右に、左打ちで左に曲がります。",
+    placement: "器具をボールの後方約 20 cm（8 インチ）で外側に置き、器具を目標線より少し右（左打ちなら少し左）へ向けます。ウォールは器具の側面に取り付けます。",
+    swing: "ウォールを避け、アウトサイドインの軌道を抑えながら振ります。実際の打球がどの方向へ曲がったかも目で確かめます。",
+    metrics: "ボール初速、方向の安定、キャリーを見ます。Launch は球筋の曲がりを計測しません。",
+    setup: { x: 298, y: 228, rotation: 14, attachment: "side", label: "後方・外側", labelX: 352, labelY: 267 },
+    vimeo: ["1130511716", "2f9eb090e9"]
+  },
+  {
+    id: "hook",
+    title: "フック",
+    english: "Hook",
+    category: "曲がり",
+    tags: "ふっく 左に曲がる 右に曲がる インサイドアウト フェース 軌道",
+    summary: "右打ちで左に、左打ちで右に曲がる。",
+    cause: "クラブの軌道に対してフェースが閉じていると、ボールが右打ちで左に、左打ちで右に曲がります。",
+    placement: "器具をボールの後方約 20 cm（8 インチ）で内側に置き、器具を目標線より少し左（左打ちなら少し右）へ向けます。ウォールは器具の後ろに取り付けます。",
+    swing: "ウォールを避け、行き過ぎたインサイドアウトの軌道を抑えて振ります。実際の打球の曲がり方も目で確かめます。",
+    metrics: "ボール初速、キャリー、打ち出し角を見ます。Launch は球筋の曲がりを計測しません。",
+    setup: { x: 141, y: 228, rotation: -14, attachment: "back", label: "後方・内側", labelX: 103, labelY: 276 },
+    vimeo: ["1130512868", "d9c3f094ad"]
+  },
+  {
+    id: "driver",
+    title: "ドライバー",
+    english: "Driver",
+    category: "ショット別",
+    tags: "どらいばー ティー 打ち出し 低い スピン キャリー アタックアングル",
+    summary: "打ち出しが低く、スピンが増えてキャリーが伸びない。",
+    cause: "クラブが下降中にボールをとらえると、打ち出しが低くなり、スピンが増えてキャリーが伸びにくくなる場合があります。",
+    placement: "アタッチメントを外し、器具をボールの目標側に 10.2〜15.2 cm（4〜6 インチ）離して置きます。",
+    swing: "器具に触れないよう、クラブがわずかに上昇するところでティーアップしたボールをとらえる感覚を練習します。",
+    metrics: "器具への接触がないか、打ち出しが上がり、スピンが減ってキャリーが伸びるかを確認します。Launch は 150 ヤード以内向けで、ドライバーの計測には対応していません。",
+    setup: { x: 220, y: 107, rotation: 0, attachment: null, label: "ボール前方", labelX: 270, labelY: 105 },
+    vimeo: ["1130514139", "c1c48f724d"]
+  },
+  {
+    id: "chipping",
+    title: "チッピング",
+    english: "Chipping",
+    category: "ショット別",
+    tags: "ちっぴんぐ アプローチ 寄せ トップ ダフリ チップショット",
+    summary: "グリーン周りでダフリやトップが出て距離がそろわない。",
+    cause: "クラブを低く内側へ引きすぎたり、最下点がボールの手前になったりすると、当たりが不安定になります。",
+    placement: "器具をボールの後方約 7.6 cm（3 インチ）に置き、プレーンガイドを器具の内側（体に近い側）に差し込みます。",
+    swing: "クラブがガイドと器具を避けてボールに届くよう、小さな振り幅で動きを確かめます。",
+    metrics: "キャリー、打ち出し角、ボール初速がそろうかを見ます。",
+    setup: { x: 220, y: 225, rotation: 0, attachment: "guide", label: "ボール後方", labelX: 270, labelY: 230 },
+    vimeo: ["1130515543", "70b80f209c"]
+  }
+];
+
+const sourceSections = [
+  { title: "Tour Pro Masterclass", path: "/tabs/tour-pro-masterclass" },
+  { title: "Slow-mo Library", path: "/tabs/slow-mo-library" }
+];
+
+
+</script>
+<script>const lessons = [
+  {
+    id: "bunker",
+    title: "バンカー",
+    name: "Steph Kyriacou",
+    sourceId: "4402ccb5-75a9-4efd-8294-fcfde2453039",
+    videos: [
+      ["1133067438", "81ce5eb692", "基本のバンカー", "バンカーショットの基本を実演します。"],
+      ["1133068003", "df5e2b039e", "短いバンカー", "ピンまでグリーンの余裕が少ない場面を扱います。"],
+      ["1133068539", "4984237a9e", "長いバンカー", "バンカーから距離を出すときの力加減を扱います。"],
+      ["1133068949", "34369d1ead", "左足上がり", "左足上がりの傾斜から打つ場面を扱います。"],
+      ["1133069341", "c4cbafd616", "左足下がり", "左足下がりでの構えとスイングを扱います。"],
+      ["1133079812", "68cd97acfb", "硬い砂", "砂が薄く、地面が硬いライから打ちます。"],
+      ["1133080259", "e9d732062b", "目玉", "砂に埋まったボールを出す場面を扱います。"],
+      ["1133080782", "4952d2a310", "ショット前のルーティン", "ライを見てショットを準備する流れを紹介します。"],
+      ["1133081232", "d66f00cf2c", "最下点ドリル", "クラブが砂に入る位置をそろえる練習です。"],
+      ["1133081538", "ee7b81f64a", "リード腕だけのドリル", "目標側の腕だけで、クラブの入れ方と感覚を確かめる練習です。"],
+      ["1133081814", "8602d5601f", "落下地点ドリル", "落下地点を決め、キャリーを打ち分ける練習です。"],
+      ["1133082092", "85d6e759a5", "バケツドリル", "目標を定めて距離感を磨く練習です。"],
+      ["1133082345", "7216df4e4a", "器具を使った最下点ドリル", "Strike Wedge を使い、クラブが砂に入る位置を練習します。"],
+      ["1133082491", "e95f17db5b", "器具を使ったシャンク対策", "Strike Wedge を使い、クラブの入れ方を練習します。"]
+    ]
+  },
+  {
+    id: "short-game",
+    title: "ショートゲーム",
+    name: "Blake Windred",
+    sourceId: "ea3ef464-82ee-4a17-8745-8ff68ac6a0bc",
+    videos: [
+      ["1138510337", "c2ebfdaa11", "基本のピッチショット", "グリーン周りから打つ基本のピッチショットを実演します。"],
+      ["1138656950", "47e1dbc079", "ショートサイドのロブショット", "ピンまでグリーンの余裕が少ない場面でのロブショットを扱います。"],
+      ["1138694183", "2c7ab212de", "ショートサイドのパット", "グリーン周りでピンまで余裕が少ない場面でパターを使います。"],
+      ["1138695320", "3201ebbe1e", "低いウェッジショット", "強風に備えた約 75 m の低いウェッジショットを扱います。"],
+      ["1138704991", "9a12f3cd07", "芝目のあるライ", "原文ではタイトルと本文の説明が一致しないため、内容は動画で確認してください。"],
+      ["1138709229", "086c3c9ea6", "プレッシャーへの対処", "プレッシャーのかかる場面への対処を話す Q&A です。"],
+      ["1138711537", "d082e5cdd8", "上達してトップを目指すには", "上達と競技で上を目指すことについての Q&A です。"],
+      ["1138573026", "64d5667858", "練習セッションの組み立て", "練習の内容や進め方についての Q&A です。"],
+      ["1138713999", "2b4fb20dcb", "定番のショートゲーム練習", "ショートゲームでよく行う練習についての Q&A です。"],
+      ["1138573723", "a8daef478b", "7 番アイアンのパンチショット", "Strike Wedge を使い、7 番アイアンで低い球を打ちます。"]
+    ]
+  }
+];
+
+const slowMoSource = "https://learninghub.strikewedge.com/tabs/slow-mo-library";
+const slowMo = [
+  ["1130049928", "cd4d5f44b2", "7 番アイアンのダフリ", "打ち出し角 17.7°、ボール初速 92.5 mph の例です。"],
+  ["1130066988", "baeab582e9", "7 番アイアンの大きなダフリ", "ボールの手前で地面に触れています。原文に計測値の記載はありません。"],
+  ["1134074578", "2f973c2e0b", "60° ウェッジのダフリ", "キャリー 2.2 ヤードの例です。"],
+  ["1130053513", "3d7d1396be", "7 番アイアンの中央打点", "フェース中央で打った比較用の映像です。"],
+  ["1134075725", "6012b67a8b", "60° ウェッジの中央打点", "打ち出し角 30°、入射角 −4.4°、スピン 5,399 rpm、キャリー 24.1 ヤードの例です。"],
+  ["1130053152", "47e946062c", "7 番アイアンのシャンク 1", "ボールがホーゼルに触れています。原文に計測値の記載はありません。"],
+  ["1130067492", "068f659a7f", "7 番アイアンのシャンク 2", "ボールがホーゼルに触れた別の例です。原文に計測値の記載はありません。"],
+  ["1130051069", "c7e6b8a299", "7 番アイアンのヒール打点", "フェースの根元側に当たる映像です。原文に 0.0 の表示があり、実測値かは確認できません。"],
+  ["1134069063", "161116f2be", "54° ウェッジのシャンク", "打点がヒール側に寄った映像です。"],
+  ["1134054970", "4f4c688d8e", "54° ウェッジの標準例", "打ち出し角 27.2°、入射角 −3.6°、スピン 10,916 rpm、キャリー 102.8 ヤードの例です。"],
+  ["1130051356", "b048987f82", "7 番アイアンのトウ打点", "フェースの先端側に当たる映像です。原文に 0.0 の表示があり、実測値かは確認できません。"],
+  ["1130045836", "6b700e2481", "ドライバーのトウ打点", "入射角 −5.4°、打ち出し角 4.3° の例です。"],
+  ["1130050765", "095d872722", "7 番アイアンの標準例", "入射角 −5°、打ち出し角 15.9° の例です。"],
+  ["1130052770", "4ad8730e84", "7 番アイアンのスライス", "クラブパス −11.6°、フェース角 0.5° の例です。"],
+  ["1130046137", "9ee0cfbcc2", "ドライバーのスライス", "クラブパス −11.7°、フェース角 −3.2° の例です。"],
+  ["1130051929", "0be2469096", "7 番アイアンのフック", "入射角 −3.8°、打ち出し角 13.6° の例です。"],
+  ["1130041962", "f6b0889b62", "ドライバーの低弾道", "入射角 −4.4°、打ち出し角 3.8° の例です。"],
+  ["1130044975", "e53817a037", "ドライバーの高弾道", "入射角 +3.2°、打ち出し角 15° の例です。"],
+  ["1130048861", "95dae635f6", "ドライバーの直進", "入射角 +1.6°、打ち出し角 8.8° の例です。"]
+];
+
+const practiceTools = [
+  ["Strike Wedge Launch", "https://apps.apple.com/app/id6778224392", "150 ヤード以内のショットを測る iPhone アプリです。"],
+  ["Strike Wedge Wind", "https://apps.apple.com/app/id6767115548", "風の影響を確認する iPhone アプリです。"],
+  ["Low Point Simulator", "https://lowpoint.strikewedge.com/", "クラブ軌道の最下点を確認できるシミュレーターです。"]
+];
+</script>
+<script>const officialVideoLinks = Object.fromEntries([
+  ['1133067438','b','tpm-bunker-standard-41a3f246'],
+  ['1133068003','b','tpm-bunker-short-cfd3a54f'],
+  ['1133068539','b','tpm-bunker-long-86957d83'],
+  ['1133068949','b','tpm-bunker-uphill-18362f4a'],
+  ['1133069341','b','tpm-bunker-downhill-1dac07ab'],
+  ['1133079812','b','tpm-bunker-hard-pan-978f012b'],
+  ['1133080259','b','tpm-bunker-plugged-b2903f54'],
+  ['1133080782','b','tpm-bunker-pre-shot-routine-7eed65ab'],
+  ['1133081232','b','tpm-bunker-drills-low-point-37b94b99'],
+  ['1133081538','b','tpm-bunker-drills-lead-arm-only-fdcaeeab'],
+  ['1133081814','b','tpm-bunker-drills-landing-zones-38703a27'],
+  ['1133082092','b','tpm-bunker-drills-bucket-drill-736578ac'],
+  ['1133082345','b','tpm-bunker-strike-wedge-low-point-d3842e35'],
+  ['1133082491','b','tpm-bunker-anti-shank-with-strike-wedge-5a62238d'],
+  ['1138510337','p','blake-standard-pitch-shot-acadd023'],
+  ['1138656950','p','blake-short-sided-flop-shot-dd53930c'],
+  ['1138694183','p','blake-short-sided-putt-58688376'],
+  ['1138695320','p','blake-low-flighted-wedge-afeabfb3'],
+  ['1138704991','p','blake-grainy-lies-697e56ba'],
+  ['1138709229','p','blake-qa-how-do-you-deal-with-pressure-2f064d7a'],
+  ['1138711537','p','blake-qa-how-do-you-become-elite-83a837c6'],
+  ['1138573026','p','blake-qa-how-do-you-structure-a-practice-session-aaed296c'],
+  ['1138713999','p','blake-qa-what-are-your-go-to-short-game-drills-7db9eeff'],
+  ['1138573723','p','blake-7-iron-punch-shot-with-strike-wedge-df9f2591'],
+  ['1130049928','s','98c0ccb0-adce-4d8e-818f-9d0b2f844d87'],
+  ['1130066988','s','e667d7cf-7952-415d-a41e-220cf2beecb3'],
+  ['1134074578','s','9d5b1fef-97d5-4209-a796-49b1ec942fd9'],
+  ['1130053513','s','804aef21-fc5b-48b6-885b-f779cde6b98d'],
+  ['1134075725','s','cb465771-69a5-45a8-a231-058a3fdf894f'],
+  ['1130053152','s','5e839203-8ba4-457a-8825-db397a6d6783'],
+  ['1130067492','s','005a9140-feb4-4bdf-a942-a1b59660da35'],
+  ['1130051069','s','fbc49eed-3346-4176-9875-2452e282c526'],
+  ['1134069063','s','c14fc335-cf01-46c5-ae07-f478d117866d'],
+  ['1134054970','s','2e3db7a1-362a-4a84-95fa-9df8695e5921'],
+  ['1130051356','s','aa8a00b4-8c62-47fc-a14c-c6b2fdaaedcb'],
+  ['1130045836','s','3e2b190e-d737-4c10-a0f0-58b3a27c575c'],
+  ['1130050765','s','9c0d6ed8-d7d9-4aca-8c51-e50fe5637370'],
+  ['1130052770','s','f06877a2-c0e9-4f75-b8bf-98a16b76016e'],
+  ['1130046137','s','80cc0b2c-5c05-441c-841c-f8d727df7155'],
+  ['1130051929','s','3b64ac6f-106e-4b3b-802c-95a4d899d247'],
+  ['1130041962','s','672e638e-a05f-4a18-a821-f5c1a16fb3f5'],
+  ['1130044975','s','bfa24cd4-1aaf-4589-9c23-1fc29c6c4e3f'],
+  ['1130048861','s','60d67a8e-ba73-4741-bd6d-98748b8d41bb']
+].map(([id,type,slug])=>[id,'https://learninghub.strikewedge.com/tabs/'+(type==='s'?'slow-mo-library/video/':('tour-pro-masterclass/course/'+(type==='b'?'4402ccb5-75a9-4efd-8294-fcfde2453039':'ea3ef464-82ee-4a17-8745-8ff68ac6a0bc')+'/video/'))+slug]));
+</script>
+<script>const storageKey = "strike-wedge-jp/v1";
+const main = document.querySelector("#main");
+const warning = document.querySelector("#storage-warning");
+const drillIds = new Set(drills.map(({ id }) => id));
+const validCategories = ["すべて", "打点", "曲がり", "ショット別"];
+const filters = { query: "", category: "すべて" };
+const blankState = () => ({ handedness: "right", favorites: [], records: {} });
+
+const icons = {
+  search: '<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
+  heart: '<path d="M20.8 9.1c0 4.3-8.8 9.6-8.8 9.6S3.2 13.4 3.2 9.1A4.3 4.3 0 0 1 12 7.9a4.3 4.3 0 0 1 8.8 1.2Z"/>',
+  arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  back: '<path d="M20 12H5m6-6-6 6 6 6"/>',
+  external: '<path d="M12 5h7v7m0-7-8 8m7 0v5H6V6h5"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'
+};
+
+function icon(name) {
+  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+
+function loadState() {
+  const state = blankState();
+  let serialized;
+  try {
+    serialized = localStorage.getItem(storageKey);
+  } catch {
+    warning.hidden = false;
+    return state;
+  }
+
+  if (!serialized) return state;
+
+  let saved;
+  try {
+    saved = JSON.parse(serialized);
+  } catch {
+    return state;
+  }
+
+  if (!saved || typeof saved !== "object") return state;
+
+  if (saved.handedness === "left") state.handedness = "left";
+
+  if (Array.isArray(saved.favorites)) {
+    state.favorites = [...new Set(saved.favorites.filter((id) => drillIds.has(id)))];
+  }
+
+  for (const { id } of drills) {
+    const entry = saved.records?.[id];
+    if (entry && typeof entry === "object") {
+      state.records[id] = {
+        completed: entry.completed === true,
+        note: typeof entry.note === "string" ? entry.note.slice(0, 1500) : ""
+      };
+    }
+  }
+  return state;
+}
+
+const state = loadState();
+
+function saveState() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    warning.hidden = true;
+    return true;
+  } catch {
+    warning.hidden = false;
+    return false;
+  }
+}
+
+function recordFor(id) {
+  return state.records[id] ??= { completed: false, note: "" };
+}
+
+function isFavorite(id) {
+  return state.favorites.includes(id);
+}
+
+function drillUrl(id) {
+  return `${sourceBase}/tabs/how-to-train/miss/${id}`;
+}
+
+function courseUrl({ sourceId }) {
+  return `${sourceBase}/tabs/tour-pro-masterclass/course/${sourceId}`;
+}
+
+function externalLink(url, label, className = "text-link") {
+  return `<a class="${className}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+    ${escapeHtml(label)} ${icon("external")}
+  </a>`;
+}
+
+function favoriteButton(drill, extraClass = "") {
+  const favorite = isFavorite(drill.id);
+  const label = favorite ? "お気に入りから外す" : "お気に入りに追加";
+  return `<button type="button" class="favorite-button ${extraClass}" data-favorite="${drill.id}"
+      aria-pressed="${favorite}" aria-label="${drill.title}を${label}" title="${label}">
+    ${icon("heart")}
+  </button>`;
+}
+
+function drillCard(drill) {
+  const photo = `${sourceBase}/_next/image?url=%2Fmisses%2F${drill.id}.jpg&amp;w=3840&amp;q=75`;
+  return `<li class="drill-card">
+    <a class="card-link" href="#/drill/${drill.id}">
+      <div class="card-photo">
+        ${icon("target")}
+        <img src="${photo}" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span>${drill.category}</span>
+          ${state.records[drill.id]?.completed ? `<span class="completed-mark">${icon("check")} 練習済み</span>` : ""}
+        </div>
+        <h3>${drill.title}</h3>
+        <p>${drill.summary}</p>
+        <span class="card-arrow">${icon("arrow")}</span>
+      </div>
+    </a>
+    ${favoriteButton(drill)}
+  </li>`;
+}
+
+function normalized(value) {
+  return value.normalize("NFKC").toLocaleLowerCase("ja").replace(/[ァ-ヶ]/g, (character) =>
+    String.fromCharCode(character.charCodeAt(0) - 0x60)
+  );
+}
+
+function visibleDrills(favoritesOnly) {
+  if (favoritesOnly) return drills.filter(({ id }) => isFavorite(id));
+
+  const words = normalized(filters.query).trim().split(/\s+/).filter(Boolean);
+  return drills.filter((drill) => {
+    const matchingCategory = filters.category === "すべて" || drill.category === filters.category;
+    const text = normalized([drill.title, drill.english, drill.tags, drill.summary, drill.cause].join(" "));
+    return matchingCategory && words.every((word) => text.includes(word));
+  });
+}
+
+function watchImages(scope) {
+  for (const image of scope.querySelectorAll(".card-photo img")) {
+    image.addEventListener("error", () => { image.hidden = true; });
+    if (image.complete && image.naturalWidth === 0) image.hidden = true;
+  }
+}
+
+function renderCards(favoritesOnly) {
+  const results = document.querySelector("#results");
+  const matching = visibleDrills(favoritesOnly);
+  const completed = matching.filter(({ id }) => state.records[id]?.completed).length;
+  document.querySelector("#results-count").textContent = `${matching.length} 件${completed ? ` · 練習済み ${completed} 件` : ""}`;
+  results.innerHTML = matching.length
+    ? `<ul class="drill-grid">${matching.map(drillCard).join("")}</ul>`
+    : `<div class="empty-state">
+        <p>${favoritesOnly ? "お気に入りのドリルはまだありません。" : "条件に合うドリルが見つかりませんでした。"}</p>
+        ${favoritesOnly
+          ? '<a href="#/" class="button button-primary">ドリル一覧を見る</a>'
+          : '<button type="button" class="button button-secondary" data-clear-search>検索条件をクリア</button>'}
+      </div>`;
+  watchImages(results);
+}
+
+function renderList(favoritesOnly) {
+  main.innerHTML = `<section class="${favoritesOnly ? "simple-intro" : "home-intro"}" aria-labelledby="page-title">
+    <p class="eyebrow">${favoritesOnly ? "MY PRACTICE" : "STRIKE WEDGE PRACTICE"}</p>
+    <h1 id="page-title" tabindex="-1">${favoritesOnly ? "お気に入り" : "打球のミスから、練習を選ぶ"}</h1>
+    <p>${favoritesOnly ? "保存したドリルを見返し、次の練習につなげます。" : "器具の置き方と振り方を、日本語の手順と図で確認できます。"}</p>
+  </section>
+  <section class="collection" aria-labelledby="collection-title">
+    <div class="collection-head">
+      <h2 id="collection-title" ${favoritesOnly ? 'class="visually-hidden"' : ""}>ドリル一覧</h2>
+      <span id="results-count" class="results-count" aria-live="polite"></span>
+    </div>
+    ${favoritesOnly ? "" : `<div class="filter-bar">
+      <label class="search-box">
+        ${icon("search")}
+        <span class="visually-hidden">ドリルを検索</span>
+        <input type="search" id="drill-search" placeholder="ミスや動きで検索" value="${escapeHtml(filters.query)}" autocomplete="off">
+      </label>
+      <div class="filters" role="group" aria-label="ドリルの種類">
+        ${validCategories.map((category) => `<button type="button" class="filter" data-category="${category}"
+          aria-pressed="${filters.category === category}">${category}</button>`).join("")}
+      </div>
+    </div>`}
+    <div id="results"></div>
+  </section>`;
+  renderCards(favoritesOnly);
+}
+
+function handButtons() {
+  return `<div class="hand-buttons" role="group" aria-label="打ち方">
+    <button type="button" data-hand="right" aria-pressed="${state.handedness === "right"}">右打ち</button>
+    <button type="button" data-hand="left" aria-pressed="${state.handedness === "left"}">左打ち</button>
+  </div>`;
+}
+
+function placementDiagram(drill) {
+  const left = state.handedness === "left";
+  const handLabel = left ? "左打ち" : "右打ち";
+  const { x, y, rotation, attachment, label, labelX, labelY } = drill.setup;
+  const mirror = left ? "translate(440 0) scale(-1 1)" : "";
+  const labelPosition = (coordinate) => left ? 440 - coordinate : coordinate;
+  const attachmentGraphic = {
+    side: '<path class="diagram-wall" d="M-36-18v36"/>',
+    back: '<path class="diagram-wall" d="M-34 20h68"/>',
+    guide: '<path class="diagram-guide" d="M-32 1h-12l-17-28"/>'
+  }[attachment] ?? "";
+  const attachmentName = attachment === "guide" ? "プレーンガイド" : "ウォール";
+  return `<svg class="diagram" viewBox="0 0 440 306" role="img" aria-labelledby="diagram-title diagram-desc">
+    <title id="diagram-title">${drill.title}の器具配置（${handLabel}）</title>
+    <desc id="diagram-desc">上が目標方向です。${drill.placement} 図は位置関係を示しています。</desc>
+    <rect x="16" y="12" width="408" height="282" rx="18" class="diagram-field"/>
+    <path class="diagram-axis" d="M220 284V61"/>
+    <path class="diagram-arrow" d="M220 80V47m-5 5 5-5 5 5"/>
+    <text x="220" y="37" class="diagram-text" text-anchor="middle">目標方向</text>
+    <g transform="${mirror}">
+      <path class="diagram-club-line" d="M93 176l88-10"/>
+      <path class="diagram-club" d="M178 161h75a5 5 0 0 1 5 5v11h-80z"/>
+      <rect x="74" y="163" width="9" height="22" rx="4" class="diagram-foot" transform="rotate(-15 78 174)"/>
+      <rect x="56" y="165" width="9" height="22" rx="4" class="diagram-foot" transform="rotate(-15 60 176)"/>
+      <g transform="translate(${x} ${y}) rotate(${rotation})">
+        <rect x="-32" y="-17" width="64" height="34" rx="9" class="diagram-device"/>
+        <path class="diagram-device-mark" d="M-13 0h26m-5-5 5 5-5 5"/>
+        ${attachmentGraphic}
+      </g>
+      <circle cx="220" cy="153" r="9" class="diagram-ball"/>
+      <circle cx="218" cy="151" r="1" class="diagram-dimple"/>
+      <circle cx="222" cy="155" r="1" class="diagram-dimple"/>
+    </g>
+    <text x="${labelPosition(69)}" y="208" class="diagram-text" text-anchor="middle">体側</text>
+    <text x="220" y="135" class="diagram-text" text-anchor="middle">球</text>
+    <text x="${labelPosition(labelX)}" y="${labelY}" class="diagram-location" text-anchor="middle">${label}</text>
+  </svg>
+  <ul class="diagram-legend" aria-label="配置図の凡例">
+    <li><span class="legend-ball"></span> 球</li>
+    <li><span class="legend-club"></span> クラブ</li>
+    <li><span class="legend-device"></span> 器具</li>
+    ${attachment ? `<li><span class="legend-${attachment === "guide" ? "guide" : "wall"}"></span> ${attachmentName}</li>` : ""}
+  </ul>`;
+}
+
+function vimeoUrl(id, hash) {
+  return `https://player.vimeo.com/video/${id}?h=${hash}&dnt=1`;
+}
+
+function videoControl([id, hash], title, originalUrl) {
+  const url = vimeoUrl(id, hash);
+  return `<div class="video-control">
+    ${externalLink(officialVideoLinks[id] ?? originalUrl, "公式サイトで動画を見る", "button button-primary")}
+    <details class="video-preview" data-video-preview>
+      <summary>アプリ内で再生を試す</summary>
+      <p class="caption">配信元の公開設定により、アプリ内では再生できない場合があります。その場合は公式サイトを開いてください。</p>
+      <div class="video-embed"></div>
+      <template>
+        <iframe class="video-frame"
+          src="${escapeHtml(`${url}&autoplay=0&controls=1`)}"
+          title="${escapeHtml(title)}の公式動画（Vimeo）"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="fullscreen; picture-in-picture; encrypted-media"
+          allowfullscreen></iframe>
+      </template>
+    </details>
+  </div>`;
+}
+
+function renderDrill(drill) {
+  const record = recordFor(drill.id);
+  main.innerHTML = `<div class="detail-page">
+    <a class="back-link" href="#/">${icon("back")} ドリル一覧</a>
+    <section class="detail-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">${drill.category} <span aria-hidden="true">·</span> ${drill.english}</p>
+        <h1 id="page-title" tabindex="-1">${drill.title}</h1>
+        <p>${drill.summary}</p>
+      </div>
+      ${favoriteButton(drill, "detail-favorite")}
+    </section>
+    <div class="detail-grid">
+      <section class="surface steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">練習の手順</h2>
+        <dl>
+          <div><dt>原因</dt><dd>${drill.cause}</dd></div>
+          <div><dt>器具の置き方</dt><dd>${drill.placement}</dd></div>
+          <div><dt>振り方</dt><dd>${drill.swing}</dd></div>
+          <div><dt>確認すること</dt><dd>${drill.metrics}</dd></div>
+        </dl>
+      </section>
+      <section class="surface diagram-panel" aria-labelledby="diagram-heading">
+        <div class="panel-heading">
+          <h2 id="diagram-heading">器具配置図</h2>
+          ${handButtons()}
+        </div>
+        <div id="placement-diagram">${placementDiagram(drill)}</div>
+        <p class="caption">上から見た模式図です。実際の距離、向き、取り付け位置は元動画で確認してください。</p>
+      </section>
+    </div>
+    <div class="detail-grid detail-grid-lower">
+      <section class="surface" aria-labelledby="video-heading">
+        <h2 id="video-heading">公式の実演動画</h2>
+        ${videoControl(drill.vimeo, drill.title, drillUrl(drill.id))}
+      </section>
+      <section class="surface" aria-labelledby="practice-heading">
+        <h2 id="practice-heading">練習記録</h2>
+        <label class="complete-control">
+          <input type="checkbox" id="practice-complete" ${record.completed ? "checked" : ""}>
+          練習済みにする
+        </label>
+        <label class="note-label" for="practice-note">練習メモ</label>
+        <textarea id="practice-note" rows="4" maxlength="1500" placeholder="今日の打点や次回に意識すること">${escapeHtml(record.note)}</textarea>
+        <p class="caption" id="note-status" aria-live="polite">このブラウザに保存します。</p>
+      </section>
+    </div>
+    <section class="practice-tip" aria-labelledby="tip-heading">
+      <h2 id="tip-heading">個人練習のヒント</h2>
+      <p>周囲とスイングのスペースを確認し、小さな振り幅から始めます。器具はクラブで避ける目印です。痛みを感じたら練習を止めてください。</p>
+    </section>
+  </div>`;
+}
+
+function renderLessons() {
+  const total = lessons.reduce((count, { videos }) => count + videos.length, 0);
+  main.innerHTML = `<section class="simple-intro" aria-labelledby="page-title">
+    <p class="eyebrow">TOUR PRO MASTERCLASS</p>
+    <h1 id="page-title" tabindex="-1">プロの実演講座</h1>
+    <p>バンカーとショートゲームの全 ${total} 本を、日本語の短い概要から探せます。</p>
+  </section>
+  <ul class="lesson-courses">
+    ${lessons.map((course) => `<li class="surface course-card">
+      <div>
+        <p class="eyebrow">${course.name}</p>
+        <h2><a href="#/lessons/${course.id}">${course.title}</a></h2>
+        <p class="caption">${course.videos.length} 本</p>
+      </div>
+      <a href="#/lessons/${course.id}" class="button button-secondary" aria-label="${course.title}の講座を見る">講座を見る ${icon("arrow")}</a>
+    </li>`).join("")}
+  </ul>`;
+}
+
+function renderCourse(course) {
+  main.innerHTML = `<div class="detail-page lesson-page">
+    <a class="back-link" href="#/lessons">${icon("back")} プロの実演講座</a>
+    <section class="detail-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">${course.name}</p>
+        <h1 id="page-title" tabindex="-1">${course.title}</h1>
+        <p>${course.videos.length} 本の概要と元動画</p>
+      </div>
+    </section>
+    <p class="course-notice">公式ページの本文には具体的な設置寸法や手順の記載がありません。詳細は元動画で確認してください。</p>
+    <ul class="lesson-list">
+      ${course.videos.map((video) => mediaCard(video, courseUrl(course))).join("")}
+    </ul>
+  </div>`;
+}
+
+function mediaCard([id, hash, title, summary], originalUrl) {
+  return `<li class="surface lesson-card">
+    <h2>${title}</h2>
+    <p class="panel-copy">${summary}</p>
+    ${videoControl([id, hash], title, originalUrl)}
+  </li>`;
+}
+
+function renderSlowMo() {
+  main.innerHTML = `<section class="simple-intro" aria-labelledby="page-title">
+    <p class="eyebrow">SLOW-MO LIBRARY</p>
+    <h1 id="page-title" tabindex="-1">スロー映像</h1>
+    <p>打点や弾道を比較できる ${slowMo.length} 本の映像です。計測値は各ショットの例です。</p>
+  </section>
+  <ul class="lesson-list">
+    ${slowMo.map((video) => mediaCard(video, slowMoSource)).join("")}
+  </ul>`;
+}
+
+function renderAbout() {
+  main.innerHTML = `<section class="simple-intro" aria-labelledby="page-title">
+    <p class="eyebrow">SOURCE AND SCOPE</p>
+    <h1 id="page-title" tabindex="-1">出典と掲載範囲</h1>
+    <p>最終確認日 <time datetime="${lastChecked}">2026 年 12 月 2 日</time></p>
+  </section>
+  <section class="surface about-panel">
+    <h2>Strike Wedge Learning Hub</h2>
+    <p>公式の How to train 全 7 ドリルを参照し、ミスの原因、器具の配置、練習の手順を日本語でまとめました。器具配置図と個人練習のヒントは、このノート用に作成しました。</p>
+    <p>プロの実演講座 24 本とスロー映像 19 本には、公式ページの概要や計測例を日本語で掲載しています。動画の音声・字幕は公式の配信内容です。</p>
+    <p>写真と動画は公式配信元から読み込みます。公式ページの閲覧や動画の再生には、配信元の利用条件に従ってください。</p>
+    <ul class="source-links">
+      <li>${externalLink(sourceBase, "公式 Learning Hub")}</li>
+      ${sourceSections.map(({ title, path }) => `<li>${externalLink(sourceBase + path, title)}</li>`).join("")}
+    </ul>
+  </section>
+  <section class="surface about-panel">
+    <h2>公式の練習ツール</h2>
+    <p>配信元のストアで、利用条件と料金を確認できます。</p>
+    <ul class="tool-list">
+      ${practiceTools.map(([title, url, summary]) => `<li>${externalLink(url, title)}<p>${summary}</p></li>`).join("")}
+    </ul>
+  </section>
+  <section class="surface about-panel">
+    <h2>練習記録の保存</h2>
+    <p>利き手、練習記録、お気に入りは、この端末のブラウザ内に保存されます。</p>
+  </section>`;
+}
+
+function renderMissing() {
+  main.innerHTML = `<section class="simple-intro" aria-labelledby="page-title">
+    <h1 id="page-title" tabindex="-1">ページが見つかりません</h1>
+    <a class="button button-primary" href="#/">ドリル一覧へ戻る</a>
+  </section>`;
+}
+
+function route() {
+  const path = window.location.hash.slice(1).replace(/\/$/, "");
+  const drill = drills.find(({ id }) => path === `/drill/${id}`);
+  const course = lessons.find(({ id }) => path === `/lessons/${id}`);
+  return { path, drill, course };
+}
+
+function renderPage(moveFocus = false) {
+  const { path, drill, course } = route();
+  const activeNav = path === "/favorites" ? "favorites"
+    : path === "/lessons" || course ? "lessons"
+      : path === "/slow-mo" ? "slow-mo"
+        : !path || drill ? "drills" : "";
+  for (const item of ["drills", "lessons", "slow-mo", "favorites"]) {
+    const link = document.querySelector(`#nav-${item}`);
+    if (item === activeNav) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+
+  if (drill) renderDrill(drill);
+  else if (path === "/favorites") renderList(true);
+  else if (course) renderCourse(course);
+  else if (path === "/lessons") renderLessons();
+  else if (path === "/slow-mo") renderSlowMo();
+  else if (path === "/about") renderAbout();
+  else if (!path) renderList(false);
+  else renderMissing();
+
+  const heading = document.querySelector("#page-title");
+  document.title = !path ? "ウェッジ練習ノート" : `${heading.textContent}｜ウェッジ練習ノート`;
+  if (moveFocus) {
+    window.scrollTo(0, 0);
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function updateCategoryButtons() {
+  for (const button of main.querySelectorAll("[data-category]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.category === filters.category));
+  }
+}
+
+function toggleFavorite(button) {
+  const id = button.dataset.favorite;
+  const favorite = isFavorite(id);
+  state.favorites = favorite ? state.favorites.filter((item) => item !== id) : [...state.favorites, id];
+  saveState();
+
+  if (route().path === "/favorites") {
+    renderCards(true);
+    (main.querySelector("[data-favorite]") ?? main.querySelector(".empty-state a"))?.focus();
+  } else {
+    const { title } = drills.find((drill) => drill.id === id);
+    const label = favorite ? "お気に入りに追加" : "お気に入りから外す";
+    button.setAttribute("aria-pressed", String(!favorite));
+    button.setAttribute("aria-label", `${title}を${label}`);
+    button.title = label;
+  }
+}
+
+function setHandedness(hand) {
+  const { drill } = route();
+  if (!drill || state.handedness === hand) return;
+
+  state.handedness = hand;
+  saveState();
+  for (const button of main.querySelectorAll("[data-hand]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.hand === hand));
+  }
+  document.querySelector("#placement-diagram").innerHTML = placementDiagram(drill);
+}
+
+main.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  if (button.dataset.favorite) {
+    toggleFavorite(button);
+  } else if (button.dataset.category) {
+    filters.category = button.dataset.category;
+    updateCategoryButtons();
+    renderCards(false);
+  } else if (button.hasAttribute("data-clear-search")) {
+    filters.category = "すべて";
+    filters.query = "";
+    const input = document.querySelector("#drill-search");
+    input.value = "";
+    updateCategoryButtons();
+    renderCards(false);
+    input.focus();
+  } else if (button.dataset.hand) {
+    setHandedness(button.dataset.hand);
+  }
+});
+
+main.addEventListener("toggle", (event) => {
+  const details = event.target;
+  if (!details.hasAttribute("data-video-preview")) return;
+
+  const embed = details.querySelector(".video-embed");
+  if (details.open) {
+    const template = details.querySelector("template");
+    embed.replaceChildren(template.content.cloneNode(true));
+  } else {
+    embed.replaceChildren();
+  }
+}, true);
+
+main.addEventListener("input", (event) => {
+  if (event.target.id === "drill-search") {
+    filters.query = event.target.value;
+    renderCards(false);
+    return;
+  }
+  if (event.target.id !== "practice-note") return;
+
+  const { drill } = route();
+  recordFor(drill.id).note = event.target.value;
+  const saved = saveState();
+  document.querySelector("#note-status").textContent = saved ? "このブラウザに保存しました。" : "記録を保存できませんでした。";
+});
+
+main.addEventListener("change", (event) => {
+  if (event.target.id !== "practice-complete") return;
+
+  const { drill } = route();
+  recordFor(drill.id).completed = event.target.checked;
+  saveState();
+});
+
+document.querySelector("#skip-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  main.focus();
+});
+
+window.addEventListener("hashchange", () => renderPage(true));
+renderPage();
+
+</script>
+</body>
+</html>
+
+
+
